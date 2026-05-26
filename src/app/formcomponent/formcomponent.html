@@ -1,0 +1,130 @@
+
+<h1> USER MANAGEMENT APP</h1>
+<form 
+[formGroup]="addform"   (ngSubmit)="adduser()">
+
+
+ID:
+
+<input type="text" formControlName="id" placeholder="id"
+[ngStyle]="{'border':(addform.get('id')?.touched&&addform.get('id')?.invalid)?'2px solid red':'2px solid black'}">
+
+<div *ngIf="addform.get('id')?.touched&&addform.get('id')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    id required*
+</div>
+<div *ngIf="addform.get('id')?.touched&&addform.get('id')?.errors?.['pattern']" [ngStyle]="{'color':'red'}">
+    only numbers*
+</div><br>
+
+NAME:
+
+<input type="text" formControlName="name" placeholder="name">
+<div *ngIf="addform.get('name')?.touched&&addform.get('name')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    name required*
+</div>
+<div *ngIf="addform.get('name')?.touched&&addform.get('name')?.errors?.['pattern']" [ngStyle]="{'color':'red'}">
+    invalid name*
+</div>
+<div *ngIf="addform.get('name')?.touched&&addform.get('name')?.errors?.['minlength']" [ngStyle]="{'color':'red'}">
+    minimum 3 characters*
+</div>
+<div *ngIf="addform.get('name')?.touched&&addform.get('name')?.errors?.['maxlength']" [ngStyle]="{'color':'red'}">
+    maximum 30 characters*
+</div><br>
+
+
+email:
+
+<input type="email" formControlName="email" placeholder="email">
+<div *ngIf="addform.get('email')?.touched&&addform.get('email')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    email required*
+</div>
+<div *ngIf="addform.get('email')?.touched&&addform.get('email')?.errors?.['pattern']" [ngStyle]="{'color':'red'}">
+     invalid email*
+</div><br>
+
+PHONE:
+
+<input type="text" formControlName="phone" placeholder="phone number">
+<div *ngIf="addform.get('phone')?.touched&&addform.get('phone')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    phone required*
+</div>
+<div *ngIf="addform.get('phone')?.touched&&addform.get('phone')?.errors?.['pattern']" [ngStyle]="{'color':'red'}">
+    only 10 digits*
+</div><br>
+
+
+
+
+password:
+
+<input type="password" formControlName="password" placeholder="password">
+<div *ngIf="addform.get('password')?.touched&&addform.get('password')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    password required*
+</div>
+<div *ngIf="addform.get('password')?.touched&&addform.get('password')?.errors?.['pattern']" [ngStyle]="{'color':'red'}">
+    invalid password*
+</div><br>
+
+CONFIRM PASSWORD:
+
+<input type="password" formControlName="confirm" placeholder="confirm password">
+<div *ngIf="addform.get('confirm')?.touched&&addform.get('confirm')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    id required*
+</div>
+<div *ngIf="addform.get('confirm')?.touched&&addform.get('confirm')?.value!==addform.get('password')?.value" [ngStyle]="{'color':'red'}">
+    error*
+</div><br>
+GENDER:
+
+<input type="radio" formControlName="gender" value="male" >MALE
+<input type="radio" formControlName="gender" value="female" >FEMALE
+<div *ngIf="addform.get('gender')?.touched&&addform.get('gender')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    gender required*
+</div><br>
+SKILLS:
+
+<textarea rows="4" cols="30" formControlName="skills" placeholder="skills" ></textarea>
+<div *ngIf="addform.get('skills')?.touched&&addform.get('skills')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    id required*
+</div><br>
+
+ADDRESS:
+
+<textarea rows="4" cols="30" formControlName="address" placeholder="address"></textarea>
+<div *ngIf="addform.get('address')?.touched&&addform.get('address')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+    id required*
+</div>
+<div *ngIf="addform.get('address')?.touched&&addform.get('address')?.errors?.['minlength']" [ngStyle]="{'color':'red'}">
+    minimum 5 characters*
+</div>
+<div *ngIf="addform.get('address')?.touched&&addform.get('address')?.errors?.['maxlength']" [ngStyle]="{'color':'red'}">
+    maximum 100 characters*
+</div><br>
+
+
+
+DATE OF BIRTH:
+
+<input type="text" formControlName="birth" placeholder="birth">
+<div *ngIf="addform.get('birth')?.touched&&addform.get('birth')?.errors?.['required']" [ngStyle]="{'color':'red'}">
+     required*
+</div>
+<div *ngIf="addform.get('birth')?.touched&&addform.get('birth')?.errors?.['pattern']" [ngStyle]="{'color':'red'}">
+    invalid*
+</div><br>
+<button type="submit" [disabled]="addform.invalid">ADDUSER</button>
+
+
+<button type="button" (click)="edit()">EDIT</button>
+
+
+
+
+
+
+
+</form>
+    
+
+
